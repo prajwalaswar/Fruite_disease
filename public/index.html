@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fruit Disease Intelligence Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <div class="bg-shape shape-one"></div>
+    <div class="bg-shape shape-two"></div>
+    <div class="bg-stage" aria-hidden="true">
+      <div class="pyramid p1"></div>
+      <div class="pyramid p2"></div>
+      <div class="orbital-ring r1"></div>
+      <div class="orbital-ring r2"></div>
+      <div class="noise-grid"></div>
+    </div>
+
+    <main class="app-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Agentic LLM Pipeline</p>
+        <h1>Fruit Disease Intelligence Console</h1>
+        <p class="subtitle">
+          Upload a fruit image, optionally add a leaf image, and watch each AI agent reason through
+          disease detection and eatability.
+        </p>
+        <div class="control-row">
+          <div class="mode-switch" id="analysisModeSwitch" aria-label="Analysis mode switch">
+            <button type="button" class="chip uiverse-tilt active" data-mode="standard" id="standardModeBtn">
+              <span>Standard Mode</span>
+            </button>
+            <button type="button" class="chip uiverse-tilt" data-mode="agentic" id="agenticModeBtn">
+              <span>Agentic Mode</span>
+            </button>
+          </div>
+          <button type="button" class="theme-btn fx-btn ghost uiverse-tilt" id="themeToggleBtn">
+            <span>Enable Dark Theme</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel upload-panel">
+          <h2>Upload Inputs</h2>
+          <form id="analyzeForm" class="upload-form">
+            <label class="field">
+              <span>Fruit Image (required)</span>
+              <input type="file" id="fruitImage" name="fruitImage" accept="image/*" required />
+            </label>
+
+            <label class="field">
+              <span>Leaf Image (optional but recommended)</span>
+              <input type="file" id="leafImage" name="leafImage" accept="image/*" />
+            </label>
+
+            <div class="preview-row">
+              <figure class="preview-card">
+                <figcaption>Fruit Preview</figcaption>
+                <img id="fruitPreview" alt="Fruit preview" />
+              </figure>
+
+              <figure class="preview-card">
+                <figcaption>Leaf Preview</figcaption>
+                <img id="leafPreview" alt="Leaf preview" />
+              </figure>
+            </div>
+
+            <button type="submit" id="analyzeBtn" class="fx-btn primary pulse hover-me-btn">
+              <span>Analyze With Agents</span>
+            </button>
+          </form>
+        </article>
+
+        <article class="panel process-panel">
+          <div class="panel-head">
+            <h2>Live Agent Timeline</h2>
+            <span class="status-pill" id="modePill">Idle</span>
+          </div>
+          <ol id="timeline" class="timeline"></ol>
+        </article>
+      </section>
+
+      <section class="panel result-panel">
+        <h2>Final Decision</h2>
+        <div id="summary" class="summary empty">Waiting for analysis...</div>
+        <div id="agentCards" class="agent-cards"></div>
+      </section>
+
+      <section class="panel chat-panel">
+        <div class="panel-head">
+          <h2>Agentic Chat</h2>
+          <span class="status-pill" id="chatModePill">Ready</span>
+        </div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="chat-bubble agent">
+            Ask about fruit symptoms, prevention, and whether a fruit looks safe to eat.
+          </div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Example: Brown spots on mango skin, is it still eatable?"
+            required
+          />
+          <button type="submit" id="chatSendBtn" class="fx-btn secondary hover-me-btn"><span>Send To Agent</span></button>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js?v=3"></script>
+  </body>
+</html>
